@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haruy Sushi</title>
+
+    <!-- TailwindCSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonte -->
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Barlow', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="text-gray-800">
+
+    <!-- HEADER -->
+    <header class="w-full bg-white shadow-md fixed top-0 left-0 z-50">
+        <div class="max-w-6xl mx-auto flex items-center justify-between p-4">
+
+            <!-- Logo -->
+            <img src="./assets/images/logo.png" alt="Logo Haruy Sushi" class="h-14">
+
+            <!-- Botão Mobile -->
+            <button id="menu-btn" class="md:hidden text-3xl">
+                ☰
+            </button>
+
+            <!-- Menu Desktop -->
+            <nav class="hidden md:flex space-x-8 font-bold">
+                <a href="#cardapio" class="hover:text-red-600 transition">CARDÁPIO</a>
+            </nav>
+        </div>
+
+        <!-- Menu Mobile -->
+        <nav id="mobile-menu" class="hidden flex flex-col items-center bg-white pb-4 md:hidden">
+            <a href="#cardapio" class="py-2 font-bold hover:text-red-600">CARDÁPIO</a>
+        </nav>
+    </header>
+
+    <!-- BANNER -->
+    <section class="pt-32 pb-16 bg-gray-50">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center">
+
+            <div class="md:w-1/2 text-center md:text-left px-6">
+                <p class="text-3xl md:text-5xl font-semibold mb-6">
+                    O verdadeiro sabor da cozinha japonesa
+                </p>
+
+                <a href="#cardapio"
+                   class="inline-block border border-gray-800 px-6 py-3 rounded-xl text-lg hover:bg-red-600 hover:text-white transition">
+                    VEJA O CARDÁPIO
+                </a>
+            </div>
+
+            <div class="md:w-1/2 mt-8 md:mt-0 px-6">
+                <img src="./assets/images/banner.png" alt="Prato japonês" class="w-full">
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CARDÁPIO -->
+    <section id="cardapio" class="max-w-6xl mx-auto py-16 px-6 border-t border-dashed">
+
+        <h1 class="text-4xl font-bold text-center mb-10">Cardápio</h1>
+
+        <!-- Categoria -->
+        <h2 class="text-2xl text-red-600 font-semibold mb-6">Sushi & Sashimi</h2>
+
+        <!-- GRID RESPONSIVO -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+            <div>
+                <h3 class="font-bold text-lg">Combinado Sushi</h3>
+                <p class="text-red-600 text-sm">R$ 29,00</p>
+                <p class="text-gray-500 text-sm">10 Sashimis Variados, 10 uramakis Filadélfia e 10 uramakis</p>
+            </div>
+
+            <div>
+                <h3 class="font-bold text-lg">Combinado Hot</h3>
+                <p class="text-red-600 text-sm">R$ 75,00</p>
+                <p class="text-gray-500 text-sm">10 Sashimis Variados, 10 uramakis Filadélfia e 10 uramakis</p>
+            </div>
+
+            <div>
+                <h3 class="font-bold text-lg">Combinado Especial</h3>
+                <p class="text-red-600 text-sm">R$ 55,00</p>
+                <p class="text-gray-500 text-sm">10 Sashimis Variados, 10 uramakis Filadélfia e 10 uramakis</p>
+            </div>
+
+        </div>
+
+        <!-- Categoria -->
+        <h2 class="text-2xl text-red-600 font-semibold mt-16 mb-6">Bebidas</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+            <div>
+                <h3 class="font-bold text-lg">Refrigerantes</h3>
+                <p class="text-red-600 text-sm">R$ 8,00</p>
+                <p class="text-gray-500 text-sm">Lata (Coca-Cola, Guaraná)</p>
+            </div>
+
+            <div>
+                <h3 class="font-bold text-lg">Água</h3>
+                <p class="text-red-600 text-sm">R$ 4,00</p>
+                <p class="text-gray-500 text-sm">Garrafa 500ml</p>
+            </div>
+
+            <div>
+                <h3 class="font-bold text-lg">Cerveja</h3>
+                <p class="text-red-600 text-sm">R$ 14,00</p>
+                <p class="text-gray-500 text-sm">Heineken</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-800 text-white text-center py-10 mt-16">
+        <h3 class="text-xl font-bold">Haruy Sushi</h3>
+        <p>Rua Prof. Toledo, 500, centro - Sorocaba</p>
+        <p>WhatsApp: (15) 98765-4321</p>
+        <p>Aberto todos os dias das 14h às 23h</p>
+    </footer>
+
+    <!-- BOTÃO WHATSAPP -->
+    <a href="https://wa.me/5515987654321" target="_blank"
+       class="fixed bottom-5 right-5">
+        <img src="./assets/images/whatsapp.png" alt="WhatsApp" class="w-12">
+    </a>
+
+    <!-- SCRIPT MENU HAMBURGUER -->
+    <script>
+        const btn = document.getElementById("menu-btn");
+        const menu = document.getElementById("mobile-menu");
+
+        btn.addEventListener("click", () => {
+            menu.classList.toggle("hidden");
+            menu.classList.toggle("block");
+        });
+    </script>
+
+</body>
+</html>
