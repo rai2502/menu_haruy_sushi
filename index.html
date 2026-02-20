@@ -15,6 +15,23 @@
         body {
             font-family: 'Barlow', sans-serif;
         }
+
+        /* ===== EFEITO X ===== */
+        .open .line1 {
+            transform: translateY(6px) rotate(45deg);
+        }
+
+        .open .line2 {
+            opacity: 0;
+        }
+
+        .open .line3 {
+            transform: translateY(-6px) rotate(-45deg);
+        }
+
+        svg line {
+            transition: all 0.3s ease;
+        }
     </style>
 </head>
 
@@ -27,9 +44,17 @@
             <!-- Logo -->
             <img src="./assets/images/logo.png" alt="Logo Haruy Sushi" class="h-14">
 
-            <!-- Botão Mobile -->
-            <button id="menu-btn" class="md:hidden text-3xl">
-                ☰
+            <!-- Botão Mobile com SVG -->
+            <button id="menu-btn" class="md:hidden w-8 h-8 relative">
+                <svg id="menu-icon" class="w-8 h-8" 
+                     fill="none" stroke="currentColor" stroke-width="2" 
+                     viewBox="0 0 24 24" stroke-linecap="round">
+
+                    <line x1="4" y1="6" x2="20" y2="6" class="line line1"></line>
+                    <line x1="4" y1="12" x2="20" y2="12" class="line line2"></line>
+                    <line x1="4" y1="18" x2="20" y2="18" class="line line3"></line>
+
+                </svg>
             </button>
 
             <!-- Menu Desktop -->
@@ -71,33 +96,36 @@
 
         <h1 class="text-4xl font-bold text-center mb-10">Cardápio</h1>
 
-        <!-- Categoria -->
         <h2 class="text-2xl text-red-600 font-semibold mb-6">Sushi & Sashimi</h2>
 
-        <!-- GRID RESPONSIVO -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
 
             <div>
                 <h3 class="font-bold text-lg">Combinado Sushi</h3>
                 <p class="text-red-600 text-sm">R$ 29,00</p>
-                <p class="text-gray-500 text-sm">10 Sashimis Variados, 10 uramakis Filadélfia e 10 uramakis</p>
+                <p class="text-gray-500 text-sm">
+                    10 Sashimis Variados, 10 uramakis Filadélfia e 10 uramakis
+                </p>
             </div>
 
             <div>
                 <h3 class="font-bold text-lg">Combinado Hot</h3>
                 <p class="text-red-600 text-sm">R$ 75,00</p>
-                <p class="text-gray-500 text-sm">10 Sashimis Variados, 10 uramakis Filadélfia e 10 uramakis</p>
+                <p class="text-gray-500 text-sm">
+                    10 Sashimis Variados, 10 uramakis Filadélfia e 10 uramakis
+                </p>
             </div>
 
             <div>
                 <h3 class="font-bold text-lg">Combinado Especial</h3>
                 <p class="text-red-600 text-sm">R$ 55,00</p>
-                <p class="text-gray-500 text-sm">10 Sashimis Variados, 10 uramakis Filadélfia e 10 uramakis</p>
+                <p class="text-gray-500 text-sm">
+                    10 Sashimis Variados, 10 uramakis Filadélfia e 10 uramakis
+                </p>
             </div>
 
         </div>
 
-        <!-- Categoria -->
         <h2 class="text-2xl text-red-600 font-semibold mt-16 mb-6">Bebidas</h2>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -142,10 +170,12 @@
     <script>
         const btn = document.getElementById("menu-btn");
         const menu = document.getElementById("mobile-menu");
+        const icon = document.getElementById("menu-icon");
 
         btn.addEventListener("click", () => {
             menu.classList.toggle("hidden");
             menu.classList.toggle("block");
+            icon.classList.toggle("open");
         });
     </script>
 
